@@ -9,9 +9,11 @@ export const metadata = {
   icons: {
     icon: '/icon.png',
   },
-  themeColor: '#6C31FF',
+ 
 };
-
+export const viewport = {
+  themeColor: "#6C31FF",
+};
 export default function RootLayout({
   children,
 }: {
