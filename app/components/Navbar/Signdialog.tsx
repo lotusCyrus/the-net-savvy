@@ -3,7 +3,7 @@ import { LockClosedIcon } from "@heroicons/react/20/solid";
 import { Fragment, useState } from "react";
 import { getImagePath } from "../../../lib/utils";
 
-const ContactUs = () => {
+const Signin = () => {
   let [isOpen, setIsOpen] = useState(false);
 
   const closeModal = () => {
@@ -20,7 +20,7 @@ const ContactUs = () => {
         <div className="hidden lg:block">
           <button
             type="button"
-            className="text-lg text-[#7b53fd] font-medium"
+            className="text-lg text-blue font-medium"
             onClick={openModal}
           >
             Contact Us
@@ -72,52 +72,67 @@ const ContactUs = () => {
                           name="remember"
                           defaultValue="true"
                         />
-                        <div className="space-y-4">
+                        <div className="-space-y-px rounded-md shadow-sm">
                           <div>
-                            <label htmlFor="name" className="block text-sm font-medium text-gray-700">
-                              Name
-                            </label>
-                            <input
-                              id="name"
-                              name="name"
-                              type="text"
-                              required
-                              className="mt-1 block w-full rounded-md border border-grey500 px-3 py-2 text-gray-900 placeholder-gray-500 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
-                              placeholder="Your name"
-                            />
-                          </div>
-                          <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+                            <label htmlFor="email-address" className="sr-only">
                               Email address
                             </label>
                             <input
-                              id="email"
+                              id="email-address"
                               name="email"
                               type="email"
+                              autoComplete="email"
                               required
-                              className="mt-1 block w-full rounded-md border border-grey500 px-3 py-2 text-gray-900 placeholder-gray-500 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
-                              placeholder="Your email"
+                              className="relative block w-full appearance-none rounded-none rounded-t-md border border-grey500 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                              placeholder="Email address"
                             />
                           </div>
                           <div>
-                            <label htmlFor="message" className="block text-sm font-medium text-gray-700">
-                              Message
+                            <label htmlFor="password" className="sr-only">
+                              Password
                             </label>
-                            <textarea
-                              id="message"
-                              name="message"
-                              rows={4}
+                            <input
+                              id="password"
+                              name="password"
+                              type="password"
+                              autoComplete="current-password"
                               required
-                              className="mt-1 block w-full rounded-md border border-grey500 px-3 py-2 text-gray-900 placeholder-gray-500 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
-                              placeholder="Your message"
+                              className="relative block w-full appearance-none rounded-none rounded-b-md border border-grey500 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                              placeholder="Password"
                             />
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center">
+                            <input
+                              id="remember-me"
+                              name="remember-me"
+                              type="checkbox"
+                              className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                            />
+                            <label
+                              htmlFor="remember-me"
+                              className="ml-2 block text-sm text-gray-900"
+                            >
+                              Remember me
+                            </label>
+                          </div>
+
+                          <div className="text-sm">
+                            <a
+                              href="#"
+                              className="font-medium text-indigo-600 hover:text-indigo-500"
+                            >
+                              Forgot your password?
+                            </a>
                           </div>
                         </div>
 
                         <div>
                           <button
                             type="submit"
-                            className="group relative flex w-full justify-center rounded-md border border-transparent bg-[#7b53fd] py-2 px-4 text-sm font-medium text-white hover:bg-[#6544d7] focus:outline-none focus:ring-2 focus:ring-[#7b53fd] focus:ring-offset-2"
+                            className="group relative flex w-full justify-center rounded-md border border-transparent bg-blue py-2 px-4 text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                           >
                             <span className="absolute inset-y-0 left-0 flex items-center pl-3">
                               <LockClosedIcon
@@ -125,7 +140,7 @@ const ContactUs = () => {
                                 aria-hidden="true"
                               />
                             </span>
-                            Send Message
+                            Sign in
                           </button>
                         </div>
                       </form>
@@ -135,7 +150,7 @@ const ContactUs = () => {
                   <div className="mt-4 flex justify-end">
                     <button
                       type="button"
-                      className="inline-flex justify-center rounded-md border border-transparent bg-[#7b53fd]/10 px-4 py-2 text-sm font-medium text-[#7b53fd] hover:bg-[#7b53fd]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7b53fd] focus-visible:ring-offset-2"
+                      className="inline-flex justify-center rounded-md border border-transparent bg-blue-100 px-4 py-2 text-sm font-medium text-blue-900 hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                       onClick={closeModal}
                     >
                       Got it, thanks!
@@ -151,4 +166,4 @@ const ContactUs = () => {
   );
 };
 
-export default ContactUs;
+export default Signin;

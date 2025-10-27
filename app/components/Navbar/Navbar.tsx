@@ -5,8 +5,8 @@ import React from "react";
 import { getImagePath } from "../../../lib/utils";
 import Drawer from "./Drawer";
 import Drawerdata from "./Drawerdata";
-import EnrollDialog from "./Registerdialog";
-import ContactDialog from "./Signdialog";
+import Registerdialog from "./Registerdialog";
+import Signdialog from "./Signdialog";
 
 interface NavigationItem {
   name: string;
@@ -73,13 +73,13 @@ const Navbar = () => {
               </div>
             </div>
 
-            {/* CONTACT US DIALOG */}
+            {/* SIGNIN DIALOG */}
 
-            <ContactDialog />
+            <Signdialog />
 
-            {/* ENROLL DIALOG */}
+            {/* REGISTER DIALOG */}
 
-            <EnrollDialog />
+            <Registerdialog />
 
             {/* DRAWER FOR MOBILE VIEW */}
 

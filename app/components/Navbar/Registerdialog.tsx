@@ -3,32 +3,8 @@ import { LockClosedIcon } from "@heroicons/react/20/solid";
 import { Fragment, useState } from "react";
 import { getImagePath } from "../../../lib/utils";
 
-const Enroll = () => {
+const Register = () => {
   let [isOpen, setIsOpen] = useState(false);
-  const [selectedProgram, setSelectedProgram] = useState("");
-  const [skills, setSkills] = useState<string[]>([]);
-
-  const programSkills = {
-    "Career Acceleration Program": [
-      "Front end development",
-      "Backend Development",
-      "Product Design",
-      "Data analytics"
-    ],
-    "Virtual Support (Industrial & Academic)": [
-      "Software Development",
-      "Product Design",
-      "Data Analytics",
-      "Machine Learning Projects",
-      "Technical Report writing and Research work"
-    ],
-    "After-school Program": [
-      "Graphics Design",
-      "Web Design",
-      "Game Development",
-      "Robotics"
-    ]
-  };
 
   const closeModal = () => {
     setIsOpen(false);
@@ -38,17 +14,12 @@ const Enroll = () => {
     setIsOpen(true);
   };
 
-  const handleProgramChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedProgram(e.target.value);
-    setSkills([]);
-  };
-
   return (
     <>
       <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto  sm:pr-0">
         <div className="hidden lg:block">
           <button
-            className="text-[#7b53fd] text-lg font-medium ml-9 py-5 px-16 transition duration-150 ease-in-out leafbutton bg-[#7b53fd]/10 hover:text-white hover:bg-[#7b53fd]"
+            className="text-blue text-lg font-medium ml-9 py-5 px-16 transition duration-150 ease-in-out leafbutton bg-lightblue hover:text-white hover:bg-blue"
             onClick={openModal}
           >
             Enroll
@@ -91,7 +62,7 @@ const Enroll = () => {
                           alt="Your Company"
                         />
                         <h2 className="mt-6 text-center text-3xl font-bold tracking-tight text-gray-900">
-                          Enroll in a Program
+                          Register your account
                         </h2>
                       </div>
                       <form className="mt-8 space-y-6" action="#" method="POST">
@@ -100,82 +71,58 @@ const Enroll = () => {
                           name="remember"
                           defaultValue="true"
                         />
-                        <div className="space-y-4">
+                        <div className="-space-y-px rounded-md shadow-sm">
                           <div>
-                            <label htmlFor="name" className="block text-sm font-medium text-gray-700">
-                              Full Name
-                            </label>
-                            <input
-                              id="name"
-                              name="name"
-                              type="text"
-                              required
-                              className="mt-1 block w-full rounded-md border border-grey500 px-3 py-2 text-gray-900 placeholder-gray-500 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
-                              placeholder="Your full name"
-                            />
-                          </div>
-                          <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+                            <label htmlFor="email-address" className="sr-only">
                               Email address
                             </label>
                             <input
-                              id="email"
+                              id="email-address"
                               name="email"
                               type="email"
+                              autoComplete="email"
                               required
-                              className="mt-1 block w-full rounded-md border border-grey500 px-3 py-2 text-gray-900 placeholder-gray-500 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
-                              placeholder="Your email"
+                              className="relative block w-full appearance-none rounded-none rounded-t-md border border-grey500 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                              placeholder="Email address"
                             />
                           </div>
                           <div>
-                            <label htmlFor="program" className="block text-sm font-medium text-gray-700">
-                              Select Program
+                            <label htmlFor="password" className="sr-only">
+                              Password
                             </label>
-                            <select
-                              id="program"
-                              name="program"
+                            <input
+                              id="password"
+                              name="password"
+                              type="password"
+                              autoComplete="current-password"
                               required
-                              value={selectedProgram}
-                              onChange={handleProgramChange}
-                              className="mt-1 block w-full rounded-md border border-grey500 px-3 py-2 text-gray-900 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
-                            >
-                              <option value="">Choose a program</option>
-                              {Object.keys(programSkills).map((program) => (
-                                <option key={program} value={program}>
-                                  {program}
-                                </option>
-                              ))}
-                            </select>
+                              className="relative block w-full appearance-none rounded-none rounded-b-md border border-grey500 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                              placeholder="Password"
+                            />
                           </div>
-                          {selectedProgram && (
-                            <div>
-                              <label htmlFor="skills" className="block text-sm font-medium text-gray-700">
-                                Select Skills
-                              </label>
-                              <select
-                                id="skills"
-                                name="skills"
-                                multiple
-                                value={skills}
-                                onChange={(e) => setSkills(Array.from(e.target.selectedOptions, option => option.value))}
-                                className="mt-1 block w-full rounded-md border border-grey500 px-3 py-2 text-gray-900 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
-                                size={4}
-                              >
-                                {programSkills[selectedProgram as keyof typeof programSkills].map((skill) => (
-                                  <option key={skill} value={skill}>
-                                    {skill}
-                                  </option>
-                                ))}
-                              </select>
-                              <p className="mt-1 text-xs text-gray-500">Hold Ctrl (Windows) or Cmd (Mac) to select multiple skills</p>
-                            </div>
-                          )}
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center">
+                            <input
+                              id="remember-me"
+                              name="remember-me"
+                              type="checkbox"
+                              className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                            />
+                            <label
+                              htmlFor="remember-me"
+                              className="ml-2 block text-sm text-gray-900"
+                            >
+                              Remember me
+                            </label>
+                          </div>
                         </div>
 
                         <div>
                           <button
                             type="submit"
-                            className="group relative flex w-full justify-center rounded-md border border-transparent bg-[#7b53fd] py-2 px-4 text-sm font-medium text-white hover:bg-[#6544d7] focus:outline-none focus:ring-2 focus:ring-[#7b53fd] focus:ring-offset-2"
+                            className="group relative flex w-full justify-center rounded-md border border-transparent bg-blue py-2 px-4 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                           >
                             <span className="absolute inset-y-0 left-0 flex items-center pl-3">
                               <LockClosedIcon
@@ -183,7 +130,7 @@ const Enroll = () => {
                                 aria-hidden="true"
                               />
                             </span>
-                            Enroll Now
+                            Register Now
                           </button>
                         </div>
                       </form>
@@ -193,7 +140,7 @@ const Enroll = () => {
                   <div className="mt-4 flex justify-end">
                     <button
                       type="button"
-                      className="inline-flex justify-center rounded-md border border-transparent bg-[#7b53fd]/10 px-4 py-2 text-sm font-medium text-[#7b53fd] hover:bg-[#7b53fd]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7b53fd] focus-visible:ring-offset-2"
+                      className="inline-flex justify-center rounded-md border border-transparent bg-blue-100 px-4 py-2 text-sm font-medium text-blue-900 "
                       onClick={closeModal}
                     >
                       Got it, thanks!
@@ -209,4 +156,4 @@ const Enroll = () => {
   );
 };
 
-export default Enroll;
+export default Register;
