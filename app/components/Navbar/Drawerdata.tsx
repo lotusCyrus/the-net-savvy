@@ -10,8 +10,8 @@ interface NavigationItem {
 const navigation: NavigationItem[] = [
   { name: 'Home', href: '/', current: true },
   { name: 'Services', href: '#services', current: false },
-  { name: 'About', href: '#about', current: false },
-  { name: 'Project', href: '#project', current: false },
+  { name: 'Hire', href: '#about', current: false },
+  { name: 'Testimonials', href: '#project', current: false },
   { name: 'Training', href: '/training', current: false },
   { name: 'Contact', href: '/contact', current: false },
 ]
@@ -41,10 +41,10 @@ const Data = () => {
             ))}
             <div className="mt-4"></div>
             <button className="bg-white w-full text-blue border border-lightblue font-medium py-2 px-4 rounded">
-              Sign In
+              Contact Us
             </button>
             <button className="bg-lightblue w-full hover:bg-blue hover:text-white text-blue font-medium my-2 py-2 px-4 rounded">
-              Sign up
+             Enroll
             </button>
           </div>
         </div>

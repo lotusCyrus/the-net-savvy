@@ -7,6 +7,7 @@ import Drawer from "./Drawer";
 import Drawerdata from "./Drawerdata";
 import Registerdialog from "./Registerdialog";
 import Signdialog from "./Signdialog";
+import Image from "next/image";
 
 interface NavigationItem {
   name: string;
@@ -38,12 +39,12 @@ const Navbar = () => {
               {/* LOGO */}
 
               <div className="flex flex-shrink-0 items-center">
-                <img
+                <Image
                   className="block h-12 w-40 lg:hidden"
                   src={getImagePath("/assets/logo/logo.png")}
                   alt="dsign-logo"
                 />
-                <img
+                <Image
                   className="hidden h-full w-full lg:block"
                   src={getImagePath("/assets/logo/logo.png")}
                   alt="dsign-logo"
