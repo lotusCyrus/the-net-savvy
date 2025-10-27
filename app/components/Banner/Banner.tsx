@@ -20,13 +20,13 @@ const Banner = () => {
           <div className="text-center mt-5">
             <button
               type="button"
-              className="text-15px text-white font-medium bg-blue py-5 px-9 mt-2 leafbutton"
+              className="text-15px text-white font-medium bg-[#6C31FF] py-5 px-9 mt-2 leafbutton"
             >
               Explore Services
             </button>
             <button
               type="button"
-              className="text-15px ml-4 mt-2 text-blue transition duration-150 ease-in-out hover:text-white hover:bg-blue font-medium py-5 px-16 border border-lightgrey leafbutton"
+              className="text-15px ml-4 mt-2 text-[#6C31FF] transition duration-150 ease-in-out hover:text-white hover:bg-[#6C31FF] font-medium py-5 px-16 border border-lightgrey leafbutton"
             >
               Tech Training
             </button>

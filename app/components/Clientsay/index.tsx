@@ -8,26 +8,25 @@ const Clientsay = () => {
         <h3 className="text-navyblue text-center text-4xl lg:text-6xl font-semibold">
          The Visionaries
         </h3>
-        <h4 className="text-lg font-normal text-darkgray text-center mt-4">
-                    Every master piece , carved out by  intentional designers and builder.
-        </h4>
+        <h3 className="text-xl font-normal text-darkgray text-center mt-4">
+                    Every master piece , a canvas of intentional designers and builders. 
+        </h3>
 
         <div className="lg:relative">
           <Image
-            src={getImagePath("/assets/clientsay/avatars.png")}
+            src={getImagePath("/assets/clientsay/team.png")}
             alt="avatar-image"
             width={1061}
             height={733}
             className="hidden lg:block"
           />
-          
 
           <span className="lg:absolute lg:bottom-40 lg:left-80">
             <Image
-              src={getImagePath("/assets/clientsay/user.png")}
+              src={getImagePath("/assets/clientsay/johnson.png")}
               alt="user-image"
-              width={168}
-              height={168}
+              width={158}
+              height={158}
               className="mx-auto pt-10 lg:pb-10"
             />
             <div className="lg:inline-block bg-white rounded-2xl p-5 shadow-sm">
@@ -38,7 +37,7 @@ const Clientsay = () => {
               <h3 className="text-2xl font-medium text-center py-2">
                 Johnson Olotu
               </h3>
-              <h4 className="text-sm font-normal text-center">Team Director</h4>
+              <h4 className="text-sm font-normal text-center">Tehnical Director</h4>
             </div>
           </span>
         </div>

@@ -16,7 +16,7 @@ const Aboutdata: datatype[] = [
   {
     imgSrc: getImagePath("/assets/network/ireland.svg"),
     country: "Ireland",
-    paragraph: "'Well diverse in the subject and also has much patience. Excellent in delivery of information. I have understood much concept of coding that was not grasp in academic setting as university programs but with tutor I grasp the knowledge base to create my own project.'  ~ Melanin ",
+    paragraph: "' He explained things very well and was kind and sincere throughout the lessons. I would highly recommend using him'  ~ Linda ",
   },
   {
     imgSrc: getImagePath("/assets/network/australia.svg"),

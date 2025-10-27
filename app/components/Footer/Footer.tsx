@@ -140,7 +140,7 @@ const footer = () => {
             
         
           </h4>
-
+         {/*
           <div className="flex gap-5 mt-5 lg:mt-0 justify-center lg:justify-start">
             <h4 className="text-offwhite text-sm font-normal">
               <a
@@ -162,6 +162,7 @@ const footer = () => {
               </a>
             </h4>
           </div>
+          */}
         </div>
       </div>
     </div>

@@ -4,7 +4,7 @@ import { getImagePath } from "../../../lib/utils";
 const Newsletter = () => {
   return (
     <div className="-mt-32 relative z-3">
-      <div className="mx-auto max-w-2xl lg:max-w-7xl bg-blue-500 rounded-3xl">
+      <div className="mx-auto max-w-2xl lg:max-w-7xl bg-[#6C31FF] rounded-3xl">
         <div className="grid grid-cols-1 gap-y-10 gap-x-6 lg:grid-cols-2 xl:gap-x-8">
           {/* COLUMN-1 */}
           <div className="hidden lg:block">
@@ -51,7 +51,7 @@ const Newsletter = () => {
                 placeholder="@enter email-address"
                 autoComplete="off"
               />
-              <button className="bg-midblue text-white font-medium py-2 px-4 rounded-r-lg">
+              <button className="bg-[#5626D5] hover:bg-[#4B1FC0] text-white font-medium py-2 px-4 rounded-r-lg transition duration-150 ease-in-out">
                 <Image
                   src={getImagePath("/assets/newsletter/plane.svg")}
                   alt="plane-img"

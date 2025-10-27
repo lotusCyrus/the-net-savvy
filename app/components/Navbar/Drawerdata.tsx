@@ -12,7 +12,8 @@ const navigation: NavigationItem[] = [
   { name: 'Services', href: '#services', current: false },
   { name: 'About', href: '#about', current: false },
   { name: 'Project', href: '#project', current: false },
-  { name: 'Help', href: '/', current: false },
+  { name: 'Training', href: '/training', current: false },
+  { name: 'Contact', href: '/contact', current: false },
 ]
 
 function classNames(...classes: string[]) {
